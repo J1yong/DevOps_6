@@ -33,23 +33,20 @@ def load_id(inventory):
         return max(id) + 1
 
 
-def load_file(FILE_NAME):
+def load_inventory(FILE_NAME, inventory):
     try:
         print("file loading...")
         with open(FILE_NAME, 'r') as file:
             data = json.load(file)
-            inventory = []
             for item in data:
                 Product = product(item["id"], item["name"], item["price"], item["stock"])
                 inventory.append(Product)
 
             print("File loaded successfully!")
-            return inventory
 
         
     except json.JSONDecodeError:
         print("invalid file!")
-        return []
 
 
 def update_stock(inventory):
@@ -127,14 +124,15 @@ def main():
     print("==============================================================================")
     FILE_NAME = "inventory.json"
     inventory = []
-    inventory = load_file(FILE_NAME)
-    mainmenu()
+    load_inventory(FILE_NAME, inventory)
 
+
+    mainmenu()
     while True:
-        latest_id = load_id(inventory)
         try:
+            latest_id = load_id(inventory)
             print("-----------------------------------------------------------------------------")
-            choice = int(input("choice:"))
+            choice = int(input("choice: "))
             if choice == 1:
                 display_product(inventory)
             elif choice == 2:
